@@ -1,0 +1,508 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathApprentissage.mtn</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f4f7fc;
+    color:#17233c;
+    padding-bottom:95px;
+}
+header{
+    background:#2563eb;
+    color:white;
+    padding:28px 20px;
+    text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header p{margin:10px 0 0}
+main{max-width:900px;margin:auto;padding:20px}
+.welcome,.card,#lesson,#rating{
+    background:white;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:16px;
+    border:1px solid #e4e9f2;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:15px;
+}
+.card h3{margin-top:0}
+button{cursor:pointer}
+.card button,#lesson button{
+    width:100%;
+    padding:13px;
+    border:0;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+}
+#lesson{display:none}
+#lesson button{margin-top:10px}
+#bottomNav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:white;
+    border-top:1px solid #dce3ee;
+    display:flex;
+    overflow-x:auto;
+    gap:8px;
+    padding:12px 10px;
+    z-index:100;
+}
+#bottomNav button{
+    min-width:85px;
+    border:0;
+    background:#e8efff;
+    color:#2563eb;
+    border-radius:12px;
+    padding:12px 10px;
+    font-size:13px;
+    font-weight:bold;
+}
+#bottomNav button.active{
+    background:#2563eb;
+    color:white;
+}
+#feedback{
+    font-weight:bold;
+    margin-top:15px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:#65728a;
+}
+#rating{text-align:center}
+#stars{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin:20px 0;
+}
+#stars button{
+    border:none;
+    background:none;
+    font-size:38px;
+    padding:5px;
+}
+.star{
+    color:#cbd5e1;
+}
+.star.selected{
+    color:#f59e0b;
+}
+.ratingBar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:8px 0;
+}
+.ratingBar span:first-child{
+    width:35px;
+    text-align:left;
+}
+.ratingTrack{
+    flex:1;
+    background:#e5e7eb;
+    border-radius:20px;
+    height:12px;
+    overflow:hidden;
+}
+.ratingFill{
+    background:#f59e0b;
+    height:100%;
+    width:0%;
+}
+.ratingCount{
+    width:30px;
+    text-align:right;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>📚 MathApprentissage.mtn</h1>
+    <p>Apprends les maths facilement !</p>
+</header>
+
+<main>
+<section class="welcome" id="home">
+    <h2>Bienvenue !</h2>
+    <p>Apprends les bases des mathématiques grâce à des leçons simples et des quiz.</p>
+    <p><strong>Prends tout ton temps :</strong> les quiz n'ont aucun minuteur.</p>
+</section>
+
+<section class="grid" id="courses">
+    <div class="card">
+        <h3>➕ Addition</h3>
+        <p>Apprends à additionner les nombres.</p>
+        <button data-lesson="addition">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>➖ Soustraction</h3>
+        <p>Apprends à soustraire.</p>
+        <button data-lesson="soustraction">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>✖️ Multiplication</h3>
+        <p>Apprends les tables.</p>
+        <button data-lesson="multiplication">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>➗ Division</h3>
+        <p>Comprends la division.</p>
+        <button data-lesson="division">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>🍕 Fractions</h3>
+        <p>Découvre les fractions.</p>
+        <button data-lesson="fraction">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>🔢 Nombres décimaux</h3>
+        <p>Comprends les nombres à virgule.</p>
+        <button data-lesson="decimal">Leçon</button>
+    </div>
+    <div class="card">
+        <h3>🧮 Fractions décimales</h3>
+        <p>Apprends les fractions décimales.</p>
+        <button data-lesson="fractiondecimal">Leçon</button>
+    </div>
+</section>
+
+<section id="lesson">
+    <h2 id="lessonTitle"></h2>
+    <div id="lessonContent"></div>
+    <button id="backBtn">Retour à l'accueil</button>
+</section>
+
+<section id="rating">
+    <h2>⭐ Note le site</h2>
+    <p>Que penses-tu de MathApprentissage.mtn ?</p>
+
+    <div id="stars">
+        <button data-rating="1" aria-label="1 étoile">★</button>
+        <button data-rating="2" aria-label="2 étoiles">★</button>
+        <button data-rating="3" aria-label="3 étoiles">★</button>
+        <button data-rating="4" aria-label="4 étoiles">★</button>
+        <button data-rating="5" aria-label="5 étoiles">★</button>
+    </div>
+
+    <p id="ratingMessage"></p>
+
+    <h3 id="average">0 / 5</h3>
+    <p id="totalVotes">0 votes</p>
+
+    <h3>Répartition des votes</h3>
+    <div id="ratingDistribution"></div>
+</section>
+
+</main>
+
+<footer>
+MathApprentissage.mtn
+</footer>
+
+<nav id="bottomNav">
+    <button class="active" data-nav="home">🏠 Accueil</button>
+    <button data-nav="addition">➕ Addition</button>
+    <button data-nav="soustraction">➖ Soustraction</button>
+    <button data-nav="multiplication">✖️ Multiplication</button>
+    <button data-nav="division">➗ Division</button>
+    <button data-nav="fraction">🍕 Fractions</button>
+    <button data-nav="decimal">🔢 Décimaux</button>
+</nav>
+
+<script>
+const lessons={
+addition:{
+title:"Addition ➕",
+content:`
+<h3>Comprendre l'addition</h3>
+<p>L'addition permet de réunir plusieurs nombres pour obtenir un total.</p>
+<p>Le signe utilisé est <b>+</b>.</p>
+<h3>Exemple :</h3>
+<p>5 + 3 = 8</p>
+<p>Si tu as 5 pommes et que tu en ajoutes 3, tu en as 8.</p>
+<button onclick="quiz('addition')">Faire le quiz</button>`
+},
+soustraction:{
+title:"Soustraction ➖",
+content:`
+<h3>Comprendre la soustraction</h3>
+<p>La soustraction permet de retirer une quantité à une autre.</p>
+<p>Le signe utilisé est <b>−</b>.</p>
+<h3>Exemple :</h3>
+<p>10 − 4 = 6</p>
+<button onclick="quiz('soustraction')">Faire le quiz</button>`
+},
+multiplication:{
+title:"Multiplication ✖️",
+content:`
+<h3>Comprendre la multiplication</h3>
+<p>La multiplication permet d'additionner plusieurs fois un même nombre.</p>
+<p>Le signe utilisé est <b>×</b>.</p>
+<h3>Exemple :</h3>
+<p>4 × 3 = 12</p>
+<p>4 groupes de 3 font 12.</p>
+<button onclick="quiz('multiplication')">Faire le quiz</button>`
+},
+division:{
+title:"Division ➗",
+content:`
+<h3>Comprendre la division</h3>
+<p>La division permet de répartir une quantité en parts égales.</p>
+<p>Le signe utilisé est <b>÷</b>.</p>
+<h3>Exemple :</h3>
+<p>12 ÷ 3 = 4</p>
+<button onclick="quiz('division')">Faire le quiz</button>`
+},
+fraction:{
+title:"Fractions 🍕",
+content:`
+<h3>Comprendre les fractions</h3>
+<p>Une fraction représente une partie d'un tout.</p>
+<p>Dans 3/4 :</p>
+<ul>
+<li>3 est le numérateur.</li>
+<li>4 est le dénominateur.</li>
+</ul>
+<p>1/2 représente une moitié.</p>
+<button onclick="quiz('fraction')">Faire le quiz</button>`
+},
+decimal:{
+title:"Nombres décimaux 🔢",
+content:`
+<h3>Comprendre les nombres décimaux</h3>
+<p>Un nombre décimal peut comporter une virgule.</p>
+<p>Exemples : 2,5 — 4,75 — 0,25</p>
+<p>2,5 signifie 2 unités et 5 dixièmes.</p>
+<button onclick="quiz('decimal')">Faire le quiz</button>`
+},
+fractiondecimal:{
+title:"Fractions décimales",
+content:`
+<h3>Comprendre les fractions décimales</h3>
+<p>Une fraction décimale a un dénominateur égal à 10, 100, 1000, etc.</p>
+<p>3/10 = 0,3</p>
+<p>25/100 = 0,25</p>
+<button onclick="quiz('fractiondecimal')">Faire le quiz</button>`
+}
+};
+
+const quizQuestions={
+addition:[
+{q:"5 + 3 = ?",a:["7","8","9"],correct:"8"},
+{q:"12 + 6 = ?",a:["18","16","17"],correct:"18"},
+{q:"20 + 15 = ?",a:["30","35","25"],correct:"35"}
+],
+soustraction:[
+{q:"9 − 4 = ?",a:["5","6","4"],correct:"5"},
+{q:"15 − 7 = ?",a:["9","8","7"],correct:"8"},
+{q:"30 − 12 = ?",a:["18","17","19"],correct:"18"}
+],
+multiplication:[
+{q:"3 × 4 = ?",a:["12","10","14"],correct:"12"},
+{q:"6 × 5 = ?",a:["30","25","35"],correct:"30"},
+{q:"8 × 7 = ?",a:["54","56","64"],correct:"56"}
+],
+division:[
+{q:"12 ÷ 3 = ?",a:["4","3","6"],correct:"4"},
+{q:"20 ÷ 5 = ?",a:["5","4","3"],correct:"4"},
+{q:"36 ÷ 6 = ?",a:["6","5","7"],correct:"6"}
+],
+fraction:[
+{q:"Quel est le numérateur de 3/5 ?",a:["3","5","8"],correct:"3"},
+{q:"Combien vaut 1/2 ?",a:["Un quart","Une moitié","Un tiers"],correct:"Une moitié"},
+{q:"Combien vaut 2/4 ?",a:["Une moitié","Un tiers","Un entier"],correct:"Une moitié"}
+],
+decimal:[
+{q:"Combien vaut 0,5 + 0,5 ?",a:["1","0,10","0,5"],correct:"1"},
+{q:"Quel nombre est le plus grand ?",a:["0,8","0,25","0,5"],correct:"0,8"},
+{q:"Combien font 2,5 + 1 ?",a:["3,5","2,6","4"],correct:"3,5"}
+],
+fractiondecimal:[
+{q:"3/10 = ?",a:["0,3","0,03","3"],correct:"0,3"},
+{q:"25/100 = ?",a:["2,5","0,25","0,025"],correct:"0,25"},
+{q:"7/100 = ?",a:["0,7","0,07","0,007"],correct:"0,07"}
+]
+};
+
+let currentQuiz=[];
+let questionIndex=0;
+let score=0;
+
+function showLesson(key){
+document.getElementById("home").style.display="none";
+document.getElementById("courses").style.display="none";
+document.getElementById("rating").style.display="none";
+document.getElementById("lesson").style.display="block";
+document.getElementById("lessonTitle").textContent=lessons[key].title;
+document.getElementById("lessonContent").innerHTML=lessons[key].content;
+setActive(key);
+}
+
+function showLessonMenu(){
+document.getElementById("lesson").style.display="none";
+document.getElementById("home").style.display="block";
+document.getElementById("courses").style.display="grid";
+document.getElementById("rating").style.display="block";
+setActive("home");
+}
+
+function setActive(key){
+document.querySelectorAll("#bottomNav button").forEach(button=>{
+button.classList.toggle("active",button.dataset.nav===key);
+});
+}
+
+function quiz(key){
+currentQuiz=quizQuestions[key];
+questionIndex=0;
+score=0;
+showQuestion();
+}
+
+function showQuestion(){
+const content=document.getElementById("lessonContent");
+
+if(questionIndex>=currentQuiz.length){
+content.innerHTML=`
+<h2>Quiz terminé ! 🎉</h2>
+<p>Tu as obtenu ${score} sur ${currentQuiz.length}.</p>
+<button onclick="showLessonMenu()">Retour à l'accueil</button>
+`;
+return;
+}
+
+const question=currentQuiz[questionIndex];
+
+content.innerHTML=`
+<h3>Question ${questionIndex+1} sur ${currentQuiz.length}</h3>
+<h2>${question.q}</h2>
+${question.a.map(answer=>`
+<button class="answer" style="margin:8px 0;background:#e8efff;color:#17233c;" onclick="checkAnswer(this,'${answer.replace(/'/g,"\\'")}')">${answer}</button>
+`).join("")}
+<p id="feedback"></p>
+`;
+}
+
+function checkAnswer(button,answer){
+const question=currentQuiz[questionIndex];
+document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+
+if(answer===question.correct){
+score++;
+document.getElementById("feedback").innerHTML="✅ Bonne réponse !";
+}else{
+document.getElementById("feedback").innerHTML="❌ La bonne réponse était : "+question.correct;
+}
+
+document.getElementById("lessonContent").innerHTML+=`
+<button onclick="nextQuestion()">Question suivante</button>
+`;
+}
+
+function nextQuestion(){
+questionIndex++;
+showQuestion();
+}
+
+document.querySelectorAll("[data-lesson]").forEach(button=>{
+button.addEventListener("click",()=>{
+showLesson(button.dataset.lesson);
+});
+});
+
+document.querySelectorAll("#bottomNav button").forEach(button=>{
+button.addEventListener("click",()=>{
+const key=button.dataset.nav;
+if(key==="home"){
+showLessonMenu();
+}else{
+showLesson(key);
+}
+});
+});
+
+document.getElementById("backBtn").addEventListener("click",showLessonMenu);
+
+/* SYSTEME DE NOTATION LOCAL */
+
+let ratings=JSON.parse(localStorage.getItem("mathRatings")||"[]");
+let myRating=localStorage.getItem("mathMyRating");
+
+function renderRatings(){
+const total=ratings.length;
+const sum=ratings.reduce((a,b)=>a+b,0);
+const average=total?(sum/total).toFixed(1):"0.0";
+
+document.getElementById("average").textContent=average+" / 5 ⭐";
+document.getElementById("totalVotes").textContent=total+" vote"+(total>1?"s":"");
+
+const distribution=document.getElementById("ratingDistribution");
+distribution.innerHTML="";
+
+for(let i=5;i>=1;i--){
+const count=ratings.filter(r=>r===i).length;
+const percent=total?(count/total)*100:0;
+
+distribution.innerHTML+=`
+<div class="ratingBar">
+<span>${i} ★</span>
+<div class="ratingTrack">
+<div class="ratingFill" style="width:${percent}%"></div>
+</div>
+<span class="ratingCount">${count}</span>
+</div>`;
+}
+
+updateStars();
+}
+
+function updateStars(){
+document.querySelectorAll("#stars button").forEach(button=>{
+const value=Number(button.dataset.rating);
+button.classList.toggle("star",value>Number(myRating||0));
+button.classList.toggle("selected",value<=Number(myRating||0));
+});
+}
+
+document.querySelectorAll("#stars button").forEach(button=>{
+button.addEventListener("click",()=>{
+const value=Number(button.dataset.rating);
+
+if(myRating){
+const oldValue=Number(myRating);
+const index=ratings.indexOf(oldValue);
+if(index!==-1)ratings.splice(index,1);
+}
+
+ratings.push(value);
+myRating=value;
+
+localStorage.setItem("mathRatings",JSON.stringify(ratings));
+localStorage.setItem("mathMyRating",String(myRating));
+
+document.getElementById("ratingMessage").textContent="Merci pour ta note ! ⭐";
+renderRatings();
+});
+});
+
+renderRatings();
+</script>
+</body>
+</html>
